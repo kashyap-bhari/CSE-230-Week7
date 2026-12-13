@@ -15,6 +15,7 @@ A MongoDB-backed REST API built with Express and Mongoose. It provides CRUD oper
 3. Start the API with `npm start` (or `npm run dev` during development).
 4. The API listens at `http://127.0.0.1:3001` by default. Check `GET /health` for server status.
 5. Import `postman/Collaborative-To-Do-API.postman_collection.json` into Postman. The collection uses `baseUrl` and automatically saves a created task's ID for later requests.
+6. With the server running, use `npm run demo` for a short end-to-end walkthrough. It creates a temporary task, demonstrates the successful and validation/error responses, and removes the temporary task.
 
 Never commit `.env`; it is excluded by `.gitignore`.
 
