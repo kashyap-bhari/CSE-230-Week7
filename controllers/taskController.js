@@ -31,7 +31,7 @@ async function updateTask(req, res) {
   if (!validateId(req.params.id)) return res.status(400).json({ error: 'Task id must be a valid MongoDB ObjectId' });
   const updates = pickEditable(req.body);
   if (Object.keys(updates).length === 0) return res.status(400).json({ error: 'Provide at least one editable field: title, description, isCompleted, or dueDate' });
-  const task = await Task.findByIdAndUpdate(req.params.id, updates, { new: true, runValidators: true, context: 'query' });
+  const task = await Task.findByIdAndUpdate(req.params.id, updates, { returnDocument: 'after', runValidators: true, context: 'query' });
   if (!task) return res.status(404).json({ error: 'Task not found' });
   res.status(200).json(task);
 }
